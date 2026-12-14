@@ -1,0 +1,8 @@
+# separate environment: SAM 3 needs a recent transformers, MiewID needs transformers<5
+torch
+torchvision
+transformers
+numpy
+pandas
+pillow
+tqdm
