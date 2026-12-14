@@ -26,6 +26,29 @@ run_*.sh                          PBS scripts we used on MetaCentrum
 samples/                          a few salamander and lizard test photos with masks
 ```
 
+## Data
+
+All scripts take `--data`, the competition folder as downloaded from Kaggle; `metadata.csv` is read
+from it, paths in the csv are relative to it. Masks from `segment_sam3.py` go to a separate folder (`--seg`)
+with the same relative paths:
+
+```
+<data>/
+  metadata.csv                 image_id, identity, path, date, orientation, species, split, dataset
+  images/
+    LynxID2025/train/...       lynx_train.py: --data <data>/images/LynxID2025/train --metadata <data>/metadata.csv
+    LynxID2025/test/...
+    SeaTurtleID2022/...
+    SalamanderID2025/...
+    TexasHornedLizards/...
+<data>/segmented/              output of segment_sam3.py, used as --seg
+  masks/SalamanderID2025/test/<name>.png
+  masks/TexasHornedLizards/test/<name>.png
+```
+
+`samples/` has exactly this layout (`samples/metadata.csv`, `samples/images/`, `samples/segmented/masks/`),
+only with a few photos. Only the test rows of `metadata.csv` are clustered.
+
 ## Setup
 
 Two environments, because SAM 3 and MiewID need different `transformers` versions:
